@@ -28,10 +28,23 @@ Enums
 
 .. doxygenenum:: sdk_load_error_code
 
+.. doxygenenum:: CompositionalFlashPhaseLabel
+
+.. doxygenenum:: CompositionalFlashEosType
+
 Structs
 -------
 
 .. doxygenstruct:: VariableScope
+    :members:
+
+.. doxygenstruct:: CompositionalFlashFluid
+    :members:
+
+.. doxygenstruct:: CompositionalFlashInput
+    :members:
+
+.. doxygenstruct:: CompositionalFlashOutput
     :members:
 
 
