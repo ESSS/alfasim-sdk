@@ -4111,6 +4111,12 @@ class PhysicsDescription:
         default="", validator=instance_of(str)
     )
 
+    compositional_flash_model: constants.CompositionalFlashModelType = attrib_enum(
+        default=constants.CompositionalFlashModelType.Builtin
+    )
+
+    compositional_flash_plugin_id: str = attr.ib(default="", validator=instance_of(str))
+
     flash_model: constants.FlashModel = attrib_enum(
         default=constants.FlashModel.HydrocarbonAndWater
     )

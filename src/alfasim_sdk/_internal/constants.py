@@ -181,6 +181,22 @@ class FrictionFactorCorrelationModelType(Enum):
     FromPlugin = "from_plugin"
 
 
+class CompositionalFlashModelType(Enum):
+    """
+    Informs which flash is used by compositional fluids:
+
+    - Builtin:
+        ALFAsim's own flash.
+
+    - FromPlugin:
+        The flash is calculated by a plugin hook with an external implementation. Fast
+        compositional is not available with it.
+    """
+
+    Builtin = "builtin"
+    FromPlugin = "from_plugin"
+
+
 class NodeCellType(Enum):
     Internal = "internal_node"
     MassSource = "mass_source_boundary"

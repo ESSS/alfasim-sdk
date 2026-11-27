@@ -279,6 +279,20 @@ the implementation of a relative emulsion viscosity correlation.
     function will return an error code different from ``OK`` (:cpp:enum:`error_code` values) if called from this hook.
 
 
+Compositional Flash
+-------------------
+
+When a case uses a compositional fluid, |alfasim| can delegate its PT flash to a plugin, selected through
+``PhysicsDescription.compositional_flash_model`` and ``PhysicsDescription.compositional_flash_plugin_id``. The plugin
+returns the phase split (phase labels, molar phase fractions and phase compositions) for a batch of points, and
+|alfasim| keeps computing the phase properties from it.
+
+.. autofunction:: alfasim_sdk._internal.hook_specs.calculate_compositional_flash
+
+The structs and enums used by this hook are declared in ``alfasim_sdk_api/compositional_flash.h``, which is included
+by ``alfasim_sdk.h``, and are listed in the :ref:`sdk_api` reference.
+
+
 User Defined Tracers
 --------------------
 

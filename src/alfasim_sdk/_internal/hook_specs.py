@@ -1903,6 +1903,69 @@ def calculate_relative_emulsion_viscosity(
     """
 
 
+def calculate_compositional_flash(
+    ctx: "void*",
+    flash_input: "void*",
+    flash_output: "void*",
+) -> "int":
+    """
+    **c++ signature** : ``HOOK_CALCULATE_COMPOSITIONAL_FLASH(void* ctx, void* flash_input, void* flash_output)``
+
+    Internal `hook` to replace ALFAsim's compositional PT flash with an external implementation.
+    It is called only when the plugin is selected as the compositional flash model of the case
+    (``PhysicsDescription.compositional_flash_model`` set to ``CompositionalFlashModelType.FromPlugin``
+    and ``PhysicsDescription.compositional_flash_plugin_id`` set to the plugin id).
+
+    Each call flashes a batch of independent points, usually all control volumes of one network
+    element, so the plugin may compute them in parallel. ``flash_input`` points to a
+    :cpp:struct:`CompositionalFlashInput` and ``flash_output`` to a
+    :cpp:struct:`CompositionalFlashOutput`, both declared in ``alfasim_sdk_api/compositional_flash.h``.
+    ALFAsim keeps computing the phase properties from the returned phase compositions, so the
+    plugin only returns the phase split.
+
+    .. Note::
+        The hook is called concurrently from several threads, each with its own ``thread_id``.
+        Anything cached per fluid (see ``fluid_key``) must therefore be kept per thread, or be
+        safe to share between threads. Fast compositional is not available with this hook, so
+        every call is a full flash and no derivatives are requested.
+
+    Return OK only if every point converged. Any other value, a non-OK ``status`` for any point
+    or an invalid result makes ALFAsim fail the flash, which cuts the current timestep.
+
+    :param ctx: ALFAsim's plugins context
+    :param flash_input: Pointer to a ``const CompositionalFlashInput``
+    :param flash_output: Pointer to a ``CompositionalFlashOutput``, with arrays allocated by ALFAsim
+    :returns: Return OK if successful or anything different if failed
+
+    Example of usage:
+
+    .. code-block:: c++
+        :linenos:
+        :emphasize-lines: 1
+
+        HOOK_CALCULATE_COMPOSITIONAL_FLASH(ctx, flash_input, flash_output)
+        {
+            auto const* input = static_cast<CompositionalFlashInput const*>(flash_input);
+            auto* output = static_cast<CompositionalFlashOutput*>(flash_output);
+            int const n_components = input->n_components;
+
+            for (int point = 0; point < input->n_points; ++point) {
+                // A single gas phase with the feed composition.
+                int const first_slot = point * COMPOSITIONAL_FLASH_MAX_PHASES;
+                output->n_phases[point] = 1;
+                output->phase_label[first_slot] = FLASH_PHASE_GAS;
+                output->F[first_slot] = 1.0;
+                for (int component = 0; component < n_components; ++component) {
+                    output->x[first_slot * n_components + component] =
+                        input->z[point * n_components + component];
+                }
+                output->status[point] = OK;
+            }
+            return OK;
+        }
+    """
+
+
 def friction_factor(v1: "int", v2: "int") -> "int":
     """
     Docs for Friction Factor
@@ -2080,6 +2143,8 @@ specs = HookSpecs(
         calculate_liq_liq_shear_force_per_volume,
         # Hooks related to Emulsion Model
         calculate_relative_emulsion_viscosity,
+        # Hooks related to Compositional Flash
+        calculate_compositional_flash,
         # Extra Hooks (For testing)
         friction_factor,
         env_temperature,
