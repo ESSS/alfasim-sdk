@@ -63,6 +63,11 @@ struct CompositionalFlashFluid
     const double* bip; /*!< Binary interaction parameters, [n_components x n_components].*/
     int try_three_phases; /*!< Non-zero if an aqueous phase may be found.*/
     int consider_water_in_non_aqueous_phases; /*!< Non-zero if water also goes to gas/oil.*/
+    /*!
+        Molar composition the fluid is defined with [-]. Points of a simulation drift away
+        from it as fluids mix, but it is a fixed reference, e.g. for a critical point.
+    */
+    const double* feed_composition;
 };
 
 /*!
