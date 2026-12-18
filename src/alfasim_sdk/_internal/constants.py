@@ -190,7 +190,8 @@ class CompositionalFlashModelType(Enum):
 
     - FromPlugin:
         The flash is calculated by a plugin hook with an external implementation. Fast
-        compositional is not available with it.
+        compositional is not available with it, and values at standard conditions are still
+        computed with ALFAsim's own flash.
     """
 
     Builtin = "builtin"

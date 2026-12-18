@@ -1924,10 +1924,13 @@ def calculate_compositional_flash(
     plugin only returns the phase split.
 
     .. Note::
-        The hook is called concurrently from several threads, each with its own ``thread_id``.
-        Anything cached per fluid (see ``fluid_key``) must therefore be kept per thread, or be
-        safe to share between threads. Fast compositional is not available with this hook, so
-        every call is a full flash and no derivatives are requested.
+        The hook is called concurrently from several threads. Get the current one with
+        ``get_thread_id(ctx, &thread_id)``, and keep anything cached per fluid (see
+        ``fluid_key``) in that thread's plugin data: allocate one per thread in
+        ``HOOK_INITIALIZE`` (see ``get_number_of_threads`` and ``set_plugin_data``), fetch it
+        here with ``get_plugin_data``, and release it in ``HOOK_FINALIZE``. Fast compositional
+        is not available with this hook, so every call is a full flash and no derivatives are
+        requested. Values at standard conditions are always computed with ALFAsim's own flash.
 
     Return OK only if every point converged. Any other value, a non-OK ``status`` for any point
     or an invalid result makes ALFAsim fail the flash, which cuts the current timestep.

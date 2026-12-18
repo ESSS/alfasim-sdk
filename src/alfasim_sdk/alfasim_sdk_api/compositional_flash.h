@@ -60,7 +60,10 @@ struct CompositionalFlashFluid
     const double* Vc; /*!< Critical volume [m3/mol].*/
     const double* Tb; /*!< Normal boiling temperature [K].*/
     const double* peneloux_c; /*!< Peneloux volume shift [m3/mol]; null if not used.*/
-    const double* bip; /*!< Binary interaction parameters, [n_components x n_components].*/
+    /*!
+        Binary interaction parameters [-], a symmetric [n_components x n_components] matrix.
+    */
+    const double* bip;
     int try_three_phases; /*!< Non-zero if an aqueous phase may be found.*/
     int consider_water_in_non_aqueous_phases; /*!< Non-zero if water also goes to gas/oil.*/
     /*!
@@ -98,22 +101,32 @@ struct CompositionalFlashInput
     Outputs of a batched PT flash, allocated by ALFAsim. Per-phase arrays have
     `COMPOSITIONAL_FLASH_MAX_PHASES` slots per point; slots past `n_phases` are ignored.
 
-    ALFAsim validates every result before using it: labels must be unique and valid, F must
-    sum to 1 and each phase composition must sum to 1. An invalid result fails the flash.
+    ALFAsim validates every result before using it, within a tolerance of 1e-6: labels must be
+    unique and valid, every phase listed must have a positive F, F must sum to 1, each phase
+    composition must sum to 1, and the phases must add up to the global composition
+    (sum of F * x equal to z for every component). An invalid result fails the flash.
 */
 struct CompositionalFlashOutput
 {
     int struct_version;
     int struct_size;
     int* n_phases; /*!< Number of phases found, [n_points].*/
-    int* phase_label; /*!< `CompositionalFlashPhaseLabel` of each slot, [n_points x 3].*/
-    double* F; /*!< Molar phase fractions [-], [n_points x 3].*/
-    double* x; /*!< Phase molar compositions [-], [n_points x 3 x n_components].*/
+    /*!
+        `CompositionalFlashPhaseLabel` of each slot,
+        [n_points x COMPOSITIONAL_FLASH_MAX_PHASES].
+    */
+    int* phase_label;
+    double* F; /*!< Molar phase fractions [-], [n_points x COMPOSITIONAL_FLASH_MAX_PHASES].*/
+    /*!
+        Phase molar compositions [-],
+        [n_points x COMPOSITIONAL_FLASH_MAX_PHASES x n_components].
+    */
+    double* x;
     int* status; /*!< OK (0) for each converged point, anything else for a failure.*/
     /*!
-        Optional compressibility factor of each phase [-], [n_points x 3]. ALFAsim
-        recomputes Z from `x` with its own equation of state unless the plugin fills it
-        and sets `provided_Z` to non-zero.
+        Optional compressibility factor of each phase [-],
+        [n_points x COMPOSITIONAL_FLASH_MAX_PHASES]. ALFAsim recomputes Z from `x` with its
+        own equation of state unless the plugin fills it and sets `provided_Z` to non-zero.
     */
     double* Z;
     int provided_Z;
