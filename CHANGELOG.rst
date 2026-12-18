@@ -2,8 +2,8 @@
 CHANGELOG
 =========
 
-1.10.0 (UNRELEASED)
-==================
+1.10.0 (2026-12-02)
+===================
 
 * Add ``FlowRateLiquidGlrWc`` option to ``MassSourceType``, in which a mass source is given by its standard liquid volumetric flow rate, gas-liquid ratio and water cut. Add the ``liquid_volumetric_flow_rate_std`` and ``gas_liquid_ratio`` attributes to ``MassSourceNodePropertiesDescription`` and ``MassSourceEquipmentDescription``.
 * Add ``roughness`` category to the unit system, with a curated set of units (``m``, ``mm``, ``cm``, ``um`` and ``in``) more appropriate for roughness magnitudes than the full ``length`` unit list. ``inner_roughness`` (in ``CasingSectionDescription``, ``TubingDescription``, ``OpenHoleDescription`` and ``WallDescription``) and ``roughnesses`` (in ``PipeSegmentsDescription``) now use this category instead of ``length``.
