@@ -926,6 +926,8 @@ physics_description_schema = Map(
         ),
         Optional("friction_factor_correlation_model"): Enum(['model_default', 'from_plugin']),
         Optional("friction_factor_correlation_plugin_id"): Str(),
+        Optional("compositional_flash_model"): Enum(['builtin', 'from_plugin']),
+        Optional("compositional_flash_plugin_id"): Str(),
         Optional("flash_model"): Enum(['hydrocarbon_only', 'hydrocarbon_and_water']),
         Optional("correlations_package"): Enum(['correlation_package_classical', 'correlation_package_alfasim', 'correlation_package_isdb_tests']),
         Optional("fluid_material_convection_correlation"): Enum(['Hasan and Kabir 1994', 'Hasan and Kabir 2002', 'Fuzong Zhou 2013', 'Holman 1981']),
@@ -2258,4 +2260,4 @@ case_description_schema = Map(
         Optional("multiple_runs"): multiple_runs_description_schema,
     }
 )
-# [[[end]]] (checksum: dc7e182a88f0deecc356e42e6c4c8c0e)
+# [[[end]]] (checksum: f845383080274fcdbd748d9ac6c4be09)

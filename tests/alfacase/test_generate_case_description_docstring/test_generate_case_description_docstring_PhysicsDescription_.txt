@@ -25,6 +25,8 @@
             emulsion_inversion_water_cut: \ :class:`Scalar <barril.units.Scalar>`\ | \ :class:`ScalarExpression <alfasim_sdk._internal.alfacase.case_description_attributes.ScalarExpression>`\  = Scalar(0.4, 'm3/m3', 'volume per volume')
             friction_factor_correlation_model: \ :class:`FrictionFactorCorrelationModelType <alfasim_sdk._internal.constants.FrictionFactorCorrelationModelType>`\  = FrictionFactorCorrelationModelType.ModelDefault
             friction_factor_correlation_plugin_id: str = ''
+            compositional_flash_model: \ :class:`CompositionalFlashModelType <alfasim_sdk._internal.constants.CompositionalFlashModelType>`\  = CompositionalFlashModelType.Builtin
+            compositional_flash_plugin_id: str = ''
             flash_model: \ :class:`FlashModel <alfasim_sdk._internal.constants.FlashModel>`\  = FlashModel.HydrocarbonAndWater
             correlations_package: \ :class:`CorrelationPackageType <alfasim_sdk._internal.constants.CorrelationPackageType>`\  = CorrelationPackageType.Classical
             fluid_material_convection_correlation: \ :class:`FluidMaterialConvectionCorrelation <alfasim_sdk._internal.constants.FluidMaterialConvectionCorrelation>`\  = FluidMaterialConvectionCorrelation.HasanKabir1994
@@ -75,6 +77,8 @@
                 unit: str
             friction_factor_correlation_model: \ :class:`FrictionFactorCorrelationModelType <alfasim_sdk._internal.constants.FrictionFactorCorrelationModelType>`\  # optional
             friction_factor_correlation_plugin_id: string  # optional
+            compositional_flash_model: \ :class:`CompositionalFlashModelType <alfasim_sdk._internal.constants.CompositionalFlashModelType>`\  # optional
+            compositional_flash_plugin_id: string  # optional
             flash_model: \ :class:`FlashModel <alfasim_sdk._internal.constants.FlashModel>`\  # optional
             correlations_package: \ :class:`CorrelationPackageType <alfasim_sdk._internal.constants.CorrelationPackageType>`\  # optional
             fluid_material_convection_correlation: \ :class:`FluidMaterialConvectionCorrelation <alfasim_sdk._internal.constants.FluidMaterialConvectionCorrelation>`\  # optional

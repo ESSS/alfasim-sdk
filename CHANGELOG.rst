@@ -2,6 +2,12 @@
 CHANGELOG
 =========
 
+1.11.0 (UNRELEASED)
+===================
+
+* Add the ``calculate_compositional_flash`` solver hook. It lets a plugin replace ALFAsim's compositional PT flash, computing the phase split of a batch of points at once. Its inputs and outputs are the ``CompositionalFlashInput``, ``CompositionalFlashOutput`` and ``CompositionalFlashFluid`` structs, with the ``CompositionalFlashPhaseLabel`` and ``CompositionalFlashEosType`` enums, declared in the new ``alfasim_sdk_api/compositional_flash.h`` header.
+* Add ``compositional_flash_model`` and ``compositional_flash_plugin_id`` attributes to ``PhysicsDescription``, and the ``CompositionalFlashModelType`` enum. They select whether compositional fluids use ALFAsim's own flash (``CompositionalFlashModelType.Builtin``, the default) or the one of the given plugin (``CompositionalFlashModelType.FromPlugin``).
+
 1.10.0 (2026-12-18)
 ===================
 
