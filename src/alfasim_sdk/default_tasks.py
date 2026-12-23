@@ -81,7 +81,6 @@ def get_msvc_cmake_generator(msvc_compiler: str) -> str:
     cmake generator.
     """
     cmake_generators = {
-        "2026": "Visual Studio 18 2026",
         "2022": "Visual Studio 17 2022",
         "2019": "Visual Studio 16 2019",
         "2017": "Visual Studio 15 2017 Win64",
