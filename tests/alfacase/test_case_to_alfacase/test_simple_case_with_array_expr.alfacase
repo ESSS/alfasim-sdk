@@ -43,6 +43,8 @@ physics:
     unit: m3/m3
   friction_factor_correlation_model: model_default
   friction_factor_correlation_plugin_id:
+  compositional_flash_model: builtin
+  compositional_flash_plugin_id:
   flash_model: hydrocarbon_and_water
   correlations_package: correlation_package_classical
   fluid_material_convection_correlation: Hasan and Kabir 1994
